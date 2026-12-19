@@ -3,557 +3,374 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>درسك — أ. محمود عبد الرحمن | فيزياء</title>
-<meta name="description" content="منصة الدروس — حصص مسجلة، واجبات وامتحانات، ومتابعة أسبوعية مع ولي الأمر.">
-<meta name="theme-color" content="#060D12">
+<title>درسك — فيزياء ثالثة ثانوي | أ. محمود عبد الرحمن</title>
+<meta name="description" content="حصص مسجلة، واجبات وامتحانات بتصحيح فوري، ومتابعة أسبوعية مع ولي الأمر.">
+<meta name="theme-color" content="#0F766E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#060D12; --ink2:#0A1720;
-  --surface:rgba(255,255,255,.055);
-  --surface-2:rgba(255,255,255,.028);
-  --line:rgba(255,255,255,.09);
-  --line-2:rgba(255,255,255,.055);
-  --mint:#3DE8C4; --teal:#12B5A6; --deep:#0B7F86;
-  --amber:#FFC06A; --coral:#FF8E6E;
-  --text:#E9F5F3; --muted:#93ADAC; --dim:#7C9394;
-  --r-lg:26px; --r-md:20px; --r-sm:14px;
+  --paper:#FBF7F0; --paper2:#F3EDE2; --card:#FFFFFF;
+  --ink:#12211F; --ink2:#3C4F4C; --muted:#6B7E7A;
+  --brand:#0F766E; --brand-d:#0A4F4A; --brand-l:#12A08F;
+  --amber:#E8952F; --amber-l:#FFD79A;
+  --line:#E4DCCD;
+  --r:24px;
   --ease:cubic-bezier(.22,.68,.28,1);
-  --shadow:0 24px 60px -32px rgba(0,0,0,.9);
-  --tab-h:76px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{
-  background:var(--ink); color:var(--text);
-  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
-  font-weight:400; line-height:1.6; letter-spacing:0;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  min-height:100dvh;
-}
-body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(60vw 50vh at 85% -8%, rgba(18,181,166,.20), transparent 65%),
-    radial-gradient(52vw 46vh at 8% 12%, rgba(61,232,196,.10), transparent 62%),
-    radial-gradient(70vw 60vh at 50% 108%, rgba(11,127,134,.22), transparent 68%);
-}
-body::after{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
-  background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
-  background-size:26px 26px;
-  mask-image:radial-gradient(70% 60% at 50% 0%, #000 10%, transparent 80%);
-  -webkit-mask-image:radial-gradient(70% 60% at 50% 0%, #000 10%, transparent 80%);
-}
+body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.dsp{font-family:'Baloo Bhaijaan 2','IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:1.25;letter-spacing:0}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{max-width:100%;display:block}
-.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+@media(min-width:760px){.wrap{padding:0 28px}}
 
-/* ===== shell ===== */
-.shell{position:relative;z-index:1;display:flex;min-height:100dvh}
-.rail{display:none}
-.main{flex:1;min-width:0;width:100%}
-.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 16px calc(var(--tab-h) + 26px)}
-@media(min-width:760px){
-  .wrap{padding:0 28px 40px}
-  .bento{grid-template-columns:repeat(4,1fr);gap:14px}
-  .tile--hero{grid-column:span 2;grid-row:span 2}
-  .cards{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0}
-}
-
-/* ===== top bar ===== */
-.top{
-  position:sticky; top:0; z-index:40;
-  padding:12px 0 10px;
-  background:linear-gradient(180deg, rgba(6,13,18,.92) 30%, rgba(6,13,18,.55) 70%, transparent);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-}
-.top .wrap{padding-bottom:0}
-.top-in{display:flex;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;gap:9px;margin-inline-end:auto}
-.mark{
-  width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(150deg, var(--mint), var(--deep) 85%);
-  color:#04140F; font-weight:700; font-size:20px; line-height:1;
-  box-shadow:0 8px 22px -10px rgba(61,232,196,.8), inset 0 1px 0 rgba(255,255,255,.5);
-  position:relative; overflow:hidden;
-}
-.mark::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);animation:sheen 5.5s var(--ease) infinite}
-@keyframes sheen{0%,72%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
-.brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand-txt b{font-size:17px;font-weight:700;letter-spacing:-.2px}
-.brand-txt span{font-size:11px;color:var(--muted);font-weight:400}
-.icon-btn{
-  width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
-  border:1px solid var(--line-2); background:var(--surface-2); color:var(--text);
-  transition:background .25s,border-color .25s,transform .2s var(--ease);
-}
-.icon-btn:hover{background:var(--surface);border-color:var(--line)}
-.icon-btn:active{transform:scale(.94)}
-.icon-btn svg{width:20px;height:20px}
-.bell{position:relative}
-.bell i{
-  position:absolute;top:-4px;inset-inline-start:-4px;min-width:19px;height:19px;border-radius:10px;
-  background:var(--amber);color:#241503;font-size:11px;font-weight:700;font-style:normal;
-  display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 3px var(--ink);
-  animation:pop .5s var(--ease) both .6s;
-}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-
-/* ===== greeting ===== */
-.hello{padding:16px 0 18px}
-.hello h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.5px;line-height:1.3}
-.hello h1 em{font-style:normal;color:var(--mint)}
-.hello p{margin:6px 0 0;color:var(--muted);font-size:13.5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#CFE9E4;
-  border:1px solid var(--line-2);background:var(--surface-2);
-  padding:6px 11px;border-radius:999px;
-}
-.chip b{font-weight:600;color:var(--text)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(61,232,196,.14)}
-
-/* ===== bento ===== */
-.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:6px}
-.tile{
-  position:relative;overflow:hidden;isolation:isolate;
-  border:1px solid var(--line);border-radius:var(--r-md);
-  background:linear-gradient(158deg, rgba(255,255,255,.075), rgba(255,255,255,.02) 62%);
-  padding:15px 14px;min-height:120px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-  transition:transform .45s var(--ease),border-color .35s,box-shadow .45s;
-}
-.tile::before{
-  content:"";position:absolute;inset:0;z-index:-1;opacity:0;
-  background:radial-gradient(120% 90% at 100% 0%, rgba(61,232,196,.16), transparent 60%);
-  transition:opacity .45s;
-}
-.tile:hover{transform:translateY(-3px);border-color:rgba(61,232,196,.34);box-shadow:0 22px 44px -26px rgba(61,232,196,.55)}
-.tile:hover::before{opacity:1}
-.tile:active{transform:translateY(-1px) scale(.99)}
-.tile--hero{grid-column:span 2;min-height:168px;flex-direction:row;align-items:center;justify-content:space-between;
-  background:linear-gradient(140deg, rgba(61,232,196,.14), rgba(11,127,134,.10) 55%, rgba(255,255,255,.02))}
-.tile--wide{grid-column:span 2}
-.t-ico{
-  align-self:flex-start;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
-  background:rgba(61,232,196,.13);color:var(--mint);border:1px solid rgba(61,232,196,.2);
-}
-.t-ico svg{width:19px;height:19px}
-.t-ico.amber{background:rgba(255,192,106,.13);color:var(--amber);border-color:rgba(255,192,106,.22)}
-.t-ico.coral{background:rgba(255,142,110,.13);color:var(--coral);border-color:rgba(255,142,110,.22)}
-.t-ico.violet{background:rgba(160,160,255,.13);color:#B9B4FF;border-color:rgba(160,160,255,.22)}
-.t-label{font-size:13.5px;font-weight:500;color:#DDEBE9}
-.t-sub{font-size:11.5px;color:var(--dim);margin-top:2px}
-.t-big{font-size:30px;font-weight:600;letter-spacing:-1px;line-height:1}
-.t-big small{font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0;margin-inline-start:3px}
-.t-hero-txt{display:flex;flex-direction:column;gap:8px}
-.t-hero-txt b{font-size:19px;font-weight:600;letter-spacing:-.3px}
-.t-hero-txt span{font-size:12.5px;color:var(--muted)}
-.t-hero-txt span u{text-decoration:none;color:var(--mint);font-weight:600}
-.ring{position:relative;width:92px;height:92px;flex:0 0 auto}
-.ring svg{transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-linecap:round}
-.ring .bg{stroke:rgba(255,255,255,.10);stroke-width:7}
-.ring .fg{stroke:url(#ringGrad);stroke-width:7;stroke-dasharray:239.4;stroke-dashoffset:239.4;
-  transition:stroke-dashoffset 1.6s var(--ease) .35s}
-.ring.in .fg{stroke-dashoffset:95.7}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:600;letter-spacing:-.5px}
-.spark{display:flex;align-items:flex-end;gap:4px;height:34px}
-.spark i{display:block;width:7px;border-radius:3px;background:linear-gradient(180deg,var(--mint),rgba(61,232,196,.18));
-  transform-origin:bottom;animation:grow .8s var(--ease) both}
-@keyframes grow{from{transform:scaleY(.05)}to{transform:scaleY(1)}}
-
-/* ===== sections ===== */
-.sec{margin-top:30px}
-.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
-.sec-head h2{margin:0;font-size:16.5px;font-weight:600;letter-spacing:-.2px}
-.sec-head span{font-size:12px;color:var(--dim)}
-.sec-head a{margin-inline-start:auto;font-size:12px;color:var(--mint);display:inline-flex;align-items:center;gap:3px}
-
-.cards{display:grid;grid-auto-flow:column;grid-auto-columns:74%;gap:11px;
-  overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;
-  scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:start;border:1px solid var(--line-2);border-radius:var(--r-md);
-  background:var(--surface-2);overflow:hidden;
-  transition:transform .4s var(--ease),border-color .3s}
-.card:hover{transform:translateY(-3px);border-color:rgba(61,232,196,.3)}
-.thumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
-.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 30% 20%, rgba(255,255,255,.14), transparent 60%)}
-.thumb b{font-size:44px;font-weight:700;color:rgba(255,255,255,.30);letter-spacing:-2px}
-.play{position:absolute;inset-inline-start:12px;bottom:12px;width:34px;height:34px;border-radius:50%;
-  background:rgba(4,20,15,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);
-  display:grid;place-items:center;color:#fff}
-.play svg{width:13px;height:13px;margin-inline-start:-1px}
-.card-body{padding:11px 12px 13px}
-.card-body b{display:block;font-size:14px;font-weight:600;line-height:1.4}
-.card-body>span{display:block;font-size:11.5px;color:var(--dim);margin-top:3px}
-.g1{background:linear-gradient(140deg,#0E5F63,#12B5A6)}
-.g2{background:linear-gradient(140deg,#1B3A66,#3E7BC4)}
-.g3{background:linear-gradient(140deg,#5A2A55,#B4558F)}
-.g4{background:linear-gradient(140deg,#6A3B12,#D08A3C)}
-
-.rows{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r-sm);
-  border:1px solid var(--line-2);background:var(--surface-2);
-  transition:background .28s,border-color .28s,transform .3s var(--ease)}
-.row:hover{background:var(--surface);border-color:var(--line);transform:translateX(-3px)}
-.row-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
-  background:rgba(255,255,255,.06);color:var(--mint)}
-.row-ico svg{width:18px;height:18px}
-.row-txt{flex:1;min-width:0}
-.row-txt b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row-txt>span{display:block;font-size:11.5px;color:var(--dim);margin-top:1px}
-.row-end{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.pill{font-size:10.5px;padding:3px 9px;border-radius:999px;border:1px solid rgba(61,232,196,.3);color:var(--mint);background:rgba(61,232,196,.08)}
-.pill.amber{border-color:rgba(255,192,106,.32);color:var(--amber);background:rgba(255,192,106,.08)}
-
-/* ===== cta ===== */
-.cta{
-  margin-top:32px;position:relative;overflow:hidden;border-radius:var(--r-lg);
-  border:1px solid rgba(61,232,196,.24);
-  background:linear-gradient(150deg, rgba(18,181,166,.20), rgba(6,13,18,.4) 60%);
-  padding:22px 18px;
-}
-.cta::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-  background:radial-gradient(circle, rgba(61,232,196,.35), transparent 70%);
-  top:-90px;inset-inline-start:-60px;filter:blur(10px);animation:float 9s ease-in-out infinite}
-@keyframes float{50%{transform:translate3d(18px,14px,0) scale(1.08)}}
-.cta h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.3px;position:relative}
-.cta p{margin:7px 0 16px;color:#B7CFCB;font-size:13px;position:relative;max-width:46ch}
-.btns{display:flex;flex-wrap:wrap;gap:9px;position:relative}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:13px 20px;border-radius:14px;font-size:14px;font-weight:600;
-  transition:transform .25s var(--ease),box-shadow .3s,background .3s}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.stuck{border-color:var(--line);box-shadow:0 10px 30px -24px rgba(18,33,31,.5)}
+.nav-in{display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:9px}
+.logo .m{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--brand);color:#fff;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;font-weight:800;box-shadow:0 8px 18px -10px rgba(15,118,110,.9)}
+.logo b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:19px;font-weight:800;letter-spacing:-.2px}
+.logo span{display:block;font-size:10.5px;color:var(--muted);line-height:1}
+.links{display:none;gap:26px;margin-inline-start:32px;font-size:14px;color:var(--ink2);font-weight:500}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+.nav-act{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.nav-act .btn-line{display:none}
+@media(min-width:900px){.nav-act .btn-line{display:inline-flex}}
+@media(min-width:900px){.links{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .3s,background .3s,color .3s}
 .btn:active{transform:scale(.97)}
-.btn-p{background:linear-gradient(150deg,var(--mint),var(--teal));color:#04140F;
-  box-shadow:0 14px 30px -14px rgba(61,232,196,.85)}
-.btn-p:hover{box-shadow:0 18px 38px -14px rgba(61,232,196,.95)}
-.btn-g{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text)}
-.btn-g:hover{background:rgba(255,255,255,.08)}
+.btn-sm{padding:9px 18px;font-size:13.5px}
+.btn-line{border:1.5px solid var(--brand);color:var(--brand);background:transparent}
+.btn-line:hover{background:var(--brand);color:#fff}
+.btn-fill{background:var(--brand);color:#fff;box-shadow:0 12px 26px -14px rgba(15,118,110,.95)}
+.btn-fill:hover{box-shadow:0 16px 32px -14px rgba(15,118,110,1)}
+.btn-amber{background:var(--amber);color:#3A2200;box-shadow:0 14px 30px -16px rgba(232,149,47,.95)}
+.btn-lg{padding:15px 30px;font-size:15.5px}
+.menu-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line)}
+@media(min-width:900px){.menu-btn{display:none}}
 
-/* ===== footer ===== */
-.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-2);
-  display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;
-  font-size:11.5px;color:var(--dim)}
-.foot a{color:#9FC0BC}
-.foot .sep{width:3px;height:3px;border-radius:50%;background:var(--dim)}
-
-/* ===== search pill ===== */
-.searchbox{
-  display:none;align-items:center;gap:9px;height:40px;padding:0 14px;border-radius:14px;
-  border:1px solid var(--line-2);background:var(--surface-2);color:var(--dim);
-  font-size:13px;margin-inline-end:auto;width:min(360px,42vw);cursor:text;
-  transition:border-color .25s,background .25s}
-.searchbox:hover{border-color:var(--line);background:var(--surface)}
-.searchbox svg{width:17px;height:17px;flex:0 0 auto}
-.searchbox kbd{margin-inline-start:auto;font-family:inherit;font-size:10.5px;border:1px solid var(--line-2);
-  border-radius:6px;padding:1px 6px;color:var(--dim)}
-
-/* ===== bottom tabs ===== */
-.tabs{
-  position:fixed;inset-inline:0;bottom:0;z-index:60;height:var(--tab-h);
-  display:flex;align-items:center;justify-content:space-around;gap:2px;
-  padding:0 8px calc(env(safe-area-inset-bottom,0px) * .6);
-  background:rgba(8,17,22,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border-top:1px solid var(--line-2);
+/* hero */
+.hero{position:relative;padding:14px 0 0}
+.hero-panel{
+  position:relative;overflow:hidden;border-radius:0 0 40px 40px;
+  background:linear-gradient(150deg,var(--brand) 0%,#0B655F 55%,var(--brand-d) 100%);
+  color:#fff;padding:34px 0 40px;
 }
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;
-  color:var(--dim);padding:8px 10px;border-radius:14px;position:relative;
-  transition:color .25s,background .25s}
-.tab svg{width:21px;height:21px;transition:transform .35s var(--ease)}
-.tab:active svg{transform:scale(.88)}
-.tab.on{color:var(--mint)}
-.tab.on::before{content:"";position:absolute;top:-1px;width:26px;height:2.5px;border-radius:2px;
-  background:var(--mint);box-shadow:0 0 12px 1px rgba(61,232,196,.85)}
+@media(min-width:900px){.hero-panel{border-radius:0 0 56px 56px;padding:56px 0 64px}}
+.hero-grid{display:flex;flex-direction:column;gap:26px;position:relative;z-index:2}
+@media(min-width:900px){.hero-grid{flex-direction:row;align-items:center;gap:40px}}
+.hero-txt{flex:1;min-width:0}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:500}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--amber-l);box-shadow:0 0 0 4px rgba(255,215,154,.22);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(.8)}}
+.hero h1{margin:16px 0 0;font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.22}
+.hero h1 u{text-decoration:none;position:relative;white-space:nowrap}
+.hero h1 u::after{content:"";position:absolute;inset-inline:-2px;bottom:4px;height:11px;background:rgba(255,215,154,.35);border-radius:3px;z-index:-1;transform:scaleX(0);transform-origin:right;animation:mark 1s var(--ease) .5s forwards}
+@keyframes mark{to{transform:scaleX(1)}}
+.hero p.lead{margin:14px 0 0;font-size:15px;color:rgba(255,255,255,.88);max-width:44ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-cta .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+.hero-cta .btn-line:hover{background:#fff;color:var(--brand-d)}
+.hero-cta .btn-amber{padding:15px 28px;font-size:15.5px}
 
-/* ===== rail (desktop) ===== */
-@media(min-width:1000px){
-  .tabs{display:none}
-  :root{--tab-h:0px}
-  .rail{
-    display:flex;flex-direction:column;align-items:center;gap:6px;
-    position:sticky;top:0;height:100dvh;width:96px;flex:0 0 96px;
-    padding:22px 0;border-inline-end:1px solid var(--line-2);
-    background:linear-gradient(180deg, rgba(255,255,255,.035), transparent 55%);
-  }
-  .rail .mark{width:44px;height:44px;font-size:22px;margin-bottom:18px}
-  .rlink{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;padding:10px 0;
-    border-radius:16px;color:var(--dim);font-size:10.5px;transition:color .25s,background .25s}
-  .rlink svg{width:21px;height:21px}
-  .rlink:hover{color:var(--text);background:rgba(255,255,255,.05)}
-  .rlink.on{color:var(--mint);background:rgba(61,232,196,.10)}
-  .rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:center}
-  .hello h1{font-size:34px}
-  .bento{grid-template-columns:repeat(4,1fr)}
-  .tile--hero{grid-column:span 2;grid-row:span 2;min-height:0}
-  .tile--wide{grid-column:span 2}
-  .cards{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0}
-  .brand{display:none}
-  .searchbox{display:flex}
-  .bento{gap:14px}
-}
+/* hero art */
+.art{position:relative;flex:0 0 auto;width:100%;max-width:250px;margin:6px auto 0;aspect-ratio:1}
+@media(min-width:620px){.art{max-width:320px}}
+@media(min-width:900px){.art{width:400px;max-width:400px;margin:0}}
+.art .orb{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(255,255,255,.05) 60%);border:1px solid rgba(255,255,255,.22)}
+.art svg.atom{position:absolute;inset:12%;width:76%;height:76%;animation:spin 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art .core{position:absolute;inset:0;display:grid;place-items:center;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:56px;font-weight:800;color:#fff;opacity:.95;text-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tag{position:absolute;background:#fff;color:var(--brand-d);font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;box-shadow:0 12px 26px -14px rgba(0,0,0,.6);animation:bob 5s ease-in-out infinite}
+.tag.t1{top:6%;inset-inline-start:-4%}
+.tag.t2{bottom:16%;inset-inline-start:-8%;animation-delay:.8s}
+.tag.t3{bottom:2%;inset-inline-end:2%;animation-delay:1.6s}
+@keyframes bob{50%{transform:translateY(-7px)}}
 
-/* ===== reveal ===== */
-.rv{opacity:0;transform:translateY(16px)}
-.rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease);
-  transition-delay:calc(var(--i,0) * 55ms)}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  .ring .fg{stroke-dashoffset:95.7}
-}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;border-top:1px solid rgba(255,255,255,.2);padding-top:22px}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat b{display:block;font-family:'Baloo Bhaijaan 2',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.stat span{font-size:11.5px;color:rgba(255,255,255,.75)}
+@media(min-width:900px){.stat b{font-size:32px}}
+
+/* sections */
+section{position:relative}
+.sec{padding:56px 0}
+.sec.tight{padding:40px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--brand);background:#E4F1EE;padding:6px 13px;border-radius:999px}
+.sec h2{font-size:27px;margin:14px 0 0;font-weight:800;letter-spacing:-.4px}
+@media(min-width:900px){.sec h2{font-size:36px}}
+.sec .sub{margin:10px 0 0;color:var(--ink2);font-size:15px;max-width:52ch}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;justify-content:space-between}
+
+/* features numbered */
+.feats{display:grid;grid-template-columns:1fr;gap:10px;margin-top:30px}
+@media(min-width:620px){.feats{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.feats{grid-template-columns:repeat(3,1fr)}}
+.feat{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 22px 40px -30px rgba(18,33,31,.55);border-color:#CFE3DE}
+.feat .n{flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#E4F1EE;color:var(--brand);font-weight:700;font-size:13.5px;font-family:'Baloo Bhaijaan 2',sans-serif}
+.feat b{display:block;font-size:14.5px;font-weight:600}
+.feat p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* courses */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:500;color:var(--ink2);white-space:nowrap;transition:.25s}
+.fbtn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.courses{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+@media(min-width:620px){.courses{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.courses{grid-template-columns:repeat(3,1fr)}}
+.course{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.course:hover{transform:translateY(-5px);box-shadow:0 28px 50px -34px rgba(18,33,31,.6)}
+.c-img{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.c-img b{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:46px;font-weight:800;color:rgba(255,255,255,.4);letter-spacing:-2px}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:var(--brand-d);font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;box-shadow:0 8px 18px -12px rgba(0,0,0,.6)}
+.c-body{padding:15px 16px 17px;display:flex;flex-direction:column;gap:8px;flex:1}
+.c-body h3{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.2px}
+.c-body .meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.c-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
+.price{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:20px;font-weight:800;color:var(--brand-d)}
+.price small{font-size:11.5px;font-weight:500;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif}
+.g1{background:linear-gradient(145deg,#0F766E,#12A08F)}
+.g2{background:linear-gradient(145deg,#1F4B8E,#3C7ED6)}
+.g3{background:linear-gradient(145deg,#7A3B12,#D08A3C)}
+
+/* about band */
+.band{background:var(--brand-d);color:#fff;border-radius:32px;padding:30px 22px;position:relative;overflow:hidden}
+@media(min-width:900px){.band{padding:48px 44px}}
+.band::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.13),transparent 68%);top:-140px;inset-inline-end:-90px}
+.band-grid{display:flex;flex-direction:column;gap:22px;position:relative}
+@media(min-width:900px){.band-grid{flex-direction:row;align-items:center;gap:44px}}
+.band h2{color:#fff;margin:0;font-size:25px}
+@media(min-width:900px){.band h2{font-size:32px}}
+.band p{color:rgba(255,255,255,.82);font-size:14.5px;margin:10px 0 0;max-width:50ch}
+.band .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+@media(min-width:900px){.band .mini{grid-template-columns:1fr;gap:14px;min-width:290px}}
+.mini div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px 14px}
+.mini b{display:block;font-size:13.5px;font-weight:600}
+.mini span{font-size:11.5px;color:rgba(255,255,255,.7)}
+
+/* cta */
+.cta-band{margin:20px 0 0;background:var(--amber-l);border-radius:32px;padding:34px 24px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+@media(min-width:900px){.cta-band{flex-direction:row;align-items:center;justify-content:space-between;padding:40px 48px}}
+.cta-band h2{margin:0;font-size:25px;color:#3A2200}
+@media(min-width:900px){.cta-band h2{font-size:31px}}
+.cta-band p{margin:6px 0 0;color:#6B4A14;font-size:14px}
+
+/* footer */
+footer{padding:44px 0 34px;border-top:1px solid var(--line);margin-top:48px}
+.f-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.f-col b{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.f-col a,.f-col span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.f-bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px)}
+.rv.in{opacity:1;transform:none;transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="shell">
 
-  <aside class="rail">
-    <div class="mark">د</div>
-    <a class="rlink on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>الرئيسية</a>
-    <a class="rlink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.6-2.8z"/></svg>الحصص</a>
-    <a class="rlink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 8l-8 4.5L4 8z"/><path d="m4 12.6 8 4.5 8-4.5"/><path d="m4 16.9 8 4.5 8-4.5"/></svg>باقاتي</a>
-    <a class="rlink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.6-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg>حسابي</a>
-    <a class="rlink" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .9-1 1.6v.3"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>المساعدة</a>
-    <div class="rail-foot">
-      <a class="icon-btn" href="#" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></a>
-      <a class="icon-btn" href="#" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9 4.6h.1A1.6 1.6 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></a>
-    </div>
-  </aside>
-
-  <div class="main">
-    <header class="top">
-      <div class="wrap">
-        <div class="top-in">
-          <div class="brand">
-            <div class="mark">د</div>
-            <div class="brand-txt"><b>درسك</b><span>أ. محمود عبد الرحمن</span></div>
-          </div>
-          <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>دوّر على حصة أو امتحان <kbd>/</kbd></div>
-          <button class="icon-btn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg></button>
-          <button class="icon-btn bell" aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 5.2-1.8 6.6-1.8 6.6h15.6S18 13.8 18 8.6"/><path d="M13.7 19a2 2 0 0 1-3.4 0"/></svg><i class="num">3</i></button>
-          <button class="icon-btn" aria-label="القائمة" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h11"/><path d="M4 17h16"/></svg></button>
-        </div>
-      </div>
-    </header>
-
-    <div class="wrap">
-
-      <section class="hello">
-        <h1 class="rv" style="--i:0">أهلاً يا بطل، كمّل من <em>حيث ما وقفت</em></h1>
-        <p class="rv" style="--i:1">فيزياء · الصف الثالث الثانوي · الحصة القادمة الأحد 7:00 م</p>
-        <div class="chips rv" style="--i:2">
-          <span class="chip"><span class="dot"></span><b>3</b> واجبات مستحقة</span>
-          <span class="chip">آخر حصة: <b>الحركة الدورانية</b></span>
-        </div>
-      </section>
-
-      <section class="bento">
-        <a class="tile tile--hero rv" style="--i:3" href="#">
-          <div class="t-hero-txt">
-            <span>خطّتك في المنهج</span>
-            <b>خلصت 12 من 24 حصة</b>
-            <span>فاضل <u>12 حصة</u> على آخر الترم</span>
-          </div>
-          <div class="ring" id="ring">
-            <svg width="92" height="92" viewBox="0 0 92 92">
-              <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3DE8C4"/><stop offset="100%" stop-color="#0B7F86"/>
-              </linearGradient></defs>
-              <circle class="bg" cx="46" cy="46" r="38"/>
-              <circle class="fg" cx="46" cy="46" r="38"/>
-            </svg>
-            <b class="num">50%</b>
-          </div>
-        </a>
-
-        <a class="tile rv" style="--i:4" href="#">
-          <div class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.6-2.8z"/></svg></div>
-          <div><div class="t-label">الحصص</div><div class="t-sub"><span class="num">24</span> حصة مسجّلة</div></div>
-        </a>
-
-        <a class="tile rv" style="--i:5" href="#">
-          <div class="t-ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 8l-8 4.5L4 8z"/><path d="m4 12.6 8 4.5 8-4.5"/><path d="m4 16.9 8 4.5 8-4.5"/></svg></div>
-          <div><div class="t-label">باقاتي</div><div class="t-sub">باقة الترم · شغّالة</div></div>
-        </a>
-
-        <a class="tile rv" style="--i:6" href="#">
-          <div class="t-ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7"/><path d="M8.5 13h4.5"/><path d="m14.5 16.5 1.6 1.6 3-3.2"/></svg></div>
-          <div><div class="t-label">الواجبات</div><div class="t-sub"><span class="num">3</span> مستحقة النهارده</div></div>
-        </a>
-
-        <a class="tile rv" style="--i:7" href="#">
-          <div class="t-ico coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.6-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg></div>
-          <div><div class="t-label">حسابي</div><div class="t-sub">بياناتك وفواتيرك</div></div>
-        </a>
-
-        <a class="tile tile--wide rv" style="--i:8" href="#">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-            <div>
-              <div class="t-label">نتايج الامتحانات</div>
-              <div class="t-big num" style="margin-top:6px" data-count="86">0<small>%</small></div>
-              <div class="t-sub">متوسط آخر 5 امتحانات</div>
-            </div>
-            <div class="spark" aria-hidden="true">
-              <i style="height:40%;animation-delay:.1s"></i><i style="height:58%;animation-delay:.16s"></i>
-              <i style="height:48%;animation-delay:.22s"></i><i style="height:74%;animation-delay:.28s"></i>
-              <i style="height:62%;animation-delay:.34s"></i><i style="height:88%;animation-delay:.4s"></i>
-              <i style="height:100%;animation-delay:.46s"></i>
-            </div>
-          </div>
-        </a>
-
-        <a class="tile tile--wide rv" style="--i:9" href="#">
-          <div>
-            <div class="t-label" style="display:flex;align-items:center;gap:8px">الحصة القادمة <span class="pill">بعد 3 أيام</span></div>
-            <div class="t-big" style="margin-top:8px;font-size:24px">الأحد <span class="num">7:00</span> م</div>
-            <div class="t-sub">الحركة الدورانية · بث مباشر</div>
-          </div>
-        </a>
-      </section>
-
-      <section class="sec">
-        <div class="sec-head rv" style="--i:9">
-          <h2>حصص مقترحة</h2><span>تكملة الفصل الأول</span>
-          <a href="#">الكل <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></a>
-        </div>
-        <div class="cards">
-          <a class="card rv" style="--i:10" href="#">
-            <div class="thumb g1"><b class="num">01</b><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
-            <div class="card-body"><b>الحركة في خط مستقيم</b><span>حصة 1 · <span class="num">42</span> دقيقة</span></div>
-          </a>
-          <a class="card rv" style="--i:11" href="#">
-            <div class="thumb g2"><b class="num">02</b><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
-            <div class="card-body"><b>قوانين نيوتن الثلاثة</b><span>حصة 2 · <span class="num">38</span> دقيقة</span></div>
-          </a>
-          <a class="card rv" style="--i:12" href="#">
-            <div class="thumb g3"><b class="num">03</b><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
-            <div class="card-body"><b>الشغل والطاقة</b><span>حصة 3 · <span class="num">45</span> دقيقة</span></div>
-          </a>
-          <a class="card rv" style="--i:13" href="#">
-            <div class="thumb g4"><b class="num">04</b><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
-            <div class="card-body"><b>الحركة الدورانية</b><span>حصة 4 · <span class="num">40</span> دقيقة</span></div>
-          </a>
-        </div>
-      </section>
-
-      <section class="sec">
-        <div class="sec-head rv" style="--i:14">
-          <h2>أحدث الإضافات</h2><span>آخر ٧ أيام</span>
-          <a href="#">الكل <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></a>
-        </div>
-        <div class="rows">
-          <a class="row rv" style="--i:15" href="#">
-            <span class="row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7"/><path d="M8.5 13h4.5"/></svg></span>
-            <span class="row-txt"><b>امتحان شامل على الفصل الأول</b><span>20 سؤال · <span class="num">30</span> دقيقة</span></span>
-            <span class="row-end"><span class="pill amber">جديد</span></span>
-          </a>
-          <a class="row rv" style="--i:16" href="#">
-            <span class="row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.8 14h4.4"/></svg></span>
-            <span class="row-txt"><b>ملخص قوانين الفصل الثاني (PDF)</b><span>ملف · <span class="num">1.8</span> ميجا</span></span>
-            <span class="row-end">قبل يومين</span>
-          </a>
-          <a class="row rv" style="--i:17" href="#">
-            <span class="row-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.6-2.8z"/></svg></span>
-            <span class="row-txt"><b>واجب الحركة الدورانية</b><span>10 أسئلة · تصحيح فوري</span></span>
-            <span class="row-end">قبل 3 أيام</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="cta rv" style="--i:18">
-        <h3>جاهز تبدأ؟</h3>
-        <p>دخول بحسابك، أو اعمل حساب جديد في دقيقة. وبعدها الحصص والواجبات والنتايج كلها في مكان واحد.</p>
-        <div class="btns">
-          <a class="btn btn-p" href="#">دخول الطلبة</a>
-          <a class="btn btn-g" href="#">إنشاء حساب جديد</a>
-        </div>
-      </section>
-
-      <footer class="foot">
-        <span>أ. محمود عبد الرحمن</span><span class="sep"></span>
-        <a href="mailto:physics.academy.eg@gmail.com">physics.academy.eg@gmail.com</a>
-        <span style="margin-inline-start:auto">Website by <a href="#">VOX Code</a></span>
-      </footer>
-
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="m">د</span><span><b>درسك</b><span>أ. محمود عبد الرحمن</span></span></a>
+    <nav class="links">
+      <a href="#features">ليه درسك</a>
+      <a href="#courses">الكورسات</a>
+      <a href="#about">عن المستر</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <div class="nav-act">
+      <a class="btn btn-line btn-sm" href="dashboard.html">تسجيل الدخول</a>
+      <a class="btn btn-fill btn-sm" href="dashboard.html">حساب جديد</a>
+      <button class="menu-btn" aria-label="القائمة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-</div>
+</header>
 
-<nav class="tabs">
-  <a class="tab on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-6h5v6"/></svg>الرئيسية</a>
-  <a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.6-2.8z"/></svg>الحصص</a>
-  <a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 8l-8 4.5L4 8z"/><path d="m4 12.6 8 4.5 8-4.5"/><path d="m4 16.9 8 4.5 8-4.5"/></svg>باقاتي</a>
-  <a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.6-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg>حسابي</a>
-  <a class="tab" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .9-1 1.6v.3"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>المساعدة</a>
-</nav>
+<div id="top"></div>
+<section class="hero">
+  <div class="hero-panel">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <span class="kicker"><i></i> فيزياء · الصف الثالث الثانوي</span>
+        <h1>الفيزياء من أول سؤال<br>لآخر <u>امتحان</u>.</h1>
+        <p class="lead">حصص مسجلة تذاكرها في أي وقت، واجبات وامتحانات بتصحيح فوري، وشرح كل اختيار غلط. والمتابعة الأسبوعية بتوصل لولي الأمر.</p>
+        <div class="hero-cta">
+          <a class="btn btn-amber" href="dashboard.html">اشترك دلوقتي</a>
+          <a class="btn btn-line btn-lg" href="#courses">شوف الكورسات</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b class="num">24</b><span>حصة مسجّلة</span></div>
+          <div class="stat"><b class="num">180</b><span>سؤال وواجب</span></div>
+          <div class="stat"><b class="num">12</b><span>امتحان</span></div>
+        </div>
+      </div>
+      <div class="art">
+        <div class="orb"></div>
+        <svg class="atom" viewBox="0 0 200 200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4">
+          <ellipse cx="100" cy="100" rx="88" ry="34"/>
+          <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(60 100 100)"/>
+          <ellipse cx="100" cy="100" rx="88" ry="34" transform="rotate(120 100 100)"/>
+          <circle cx="100" cy="100" r="7" fill="rgba(255,255,255,.9)" stroke="none"/>
+          <circle cx="188" cy="100" r="4" fill="#FFD79A" stroke="none"/>
+          <circle cx="56" cy="176" r="4" fill="#FFD79A" stroke="none"/>
+          <circle cx="56" cy="24" r="4" fill="#FFD79A" stroke="none"/>
+        </svg>
+        <div class="core">F</div>
+        <span class="tag t1">v = d / t</span>
+        <span class="tag t2">F = ma</span>
+        <span class="tag t3">E = ½mv²</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <span class="eyebrow rv">ليه درسك</span>
+    <h2 class="rv" style="--i:1">كل حاجة محتاجها في مكان واحد</h2>
+    <p class="sub rv" style="--i:2">من أول ما تفتح الحصة لحد ما تشوف درجتك، من غير ما تدور على حاجة برة المنصة.</p>
+    <div class="feats">
+      <div class="feat rv" style="--i:3"><span class="n">1</span><div><b>شرح بسيط ومتدرّج</b><p>كل باب مقسوم لوحدات صغيرة، تخلص واحدة وتدخل اللي بعدها.</p></div></div>
+      <div class="feat rv" style="--i:4"><span class="n">2</span><div><b>حصص مسجلة تتفرج براحتك</b><p>ارجع لأي جزء في أي وقت، من الموبايل أو اللابتوب.</p></div></div>
+      <div class="feat rv" style="--i:5"><span class="n">3</span><div><b>واجبات بتصحيح فوري</b><p>تعرف غلطت فين وليه، وكل اختيار ليه تفسيره.</p></div></div>
+      <div class="feat rv" style="--i:6"><span class="n">4</span><div><b>امتحانات ونتايج في نفس اللحظة</b><p>درجتك وتفاصيل كل سؤال تظهرلك على طول بعد التسليم.</p></div></div>
+      <div class="feat rv" style="--i:7"><span class="n">5</span><div><b>متابعة مع ولي الأمر</b><p>تقرير أسبوعي بحضورك وواجباتك ودرجاتك، ومين اتأخر.</p></div></div>
+      <div class="feat rv" style="--i:8"><span class="n">6</span><div><b>شغّال على أي موبايل</b><p>مفيش تطبيق تثبته، تفتح اللينك وتحل على طول.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" id="courses">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow rv">الكورسات</span>
+        <h2 class="rv" style="--i:1">كورسات الترم الحالي</h2>
+      </div>
+      <div class="filters rv" style="--i:2">
+        <button class="fbtn on">الكل</button>
+        <button class="fbtn">الشهر</button>
+        <button class="fbtn">الباب</button>
+        <button class="fbtn">الترم</button>
+      </div>
+    </div>
+    <div class="courses">
+      <article class="course rv" style="--i:3">
+        <div class="c-img g1"><span class="badge">الأكثر اشتراكًا</span><b class="num">01</b></div>
+        <div class="c-body">
+          <h3>كورس الشهر الأول</h3>
+          <div class="meta"><span>٤ حصص</span> · <span>واجب لكل حصة</span> · <span>امتحان شامل</span></div>
+          <div class="c-foot"><span class="price num">250<small> ج.م / شهر</small></span><a class="btn btn-fill btn-sm" href="dashboard.html">اشترك</a></div>
+        </div>
+      </article>
+      <article class="course rv" style="--i:4">
+        <div class="c-img g2"><span class="badge">٣ شهور</span><b class="num">02</b></div>
+        <div class="c-body">
+          <h3>كورس الباب الأول والتاني</h3>
+          <div class="meta"><span>١٢ حصة</span> · <span>ملفات ومذكرات</span> · <span>متابعة أسبوعية</span></div>
+          <div class="c-foot"><span class="price num">600<small> ج.م / ٣ شهور</small></span><a class="btn btn-fill btn-sm" href="dashboard.html">اشترك</a></div>
+        </div>
+      </article>
+      <article class="course rv" style="--i:5">
+        <div class="c-img g3"><span class="badge">الترم كامل</span><b class="num">03</b></div>
+        <div class="c-body">
+          <h3>كورس الترم كامل</h3>
+          <div class="meta"><span>٢٤ حصة</span> · <span>كل الامتحانات</span> · <span>مراجعة ليلة الامتحان</span></div>
+          <div class="c-foot"><span class="price num">1000<small> ج.م / الترم</small></span><a class="btn btn-fill btn-sm" href="dashboard.html">اشترك</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="band rv">
+      <div class="band-grid">
+        <div style="flex:1">
+          <span class="kicker"><i></i> عن المستر</span>
+          <h2 style="margin-top:14px">أ. محمود عبد الرحمن</h2>
+          <p>١٢ سنة في تدريس الفيزياء لطلاب الثانوية العامة. الفكرة عندي إن الطالب مش محتاج يحفظ القوانين، محتاج يشوفها بتحصل قدامه. عشان كده كل حصة فيها تجربة أو رسم بيوضح القانون قبل ما نكتبه.</p>
+          <p>وبعد كل حصة، الطالب بيعرف غلط فين على طول، وولي الأمر بيوصله تقرير أسبوعي. مفيش حد بيسيب حد.</p>
+        </div>
+        <div class="mini">
+          <div><b>حصص مسجّلة</b><span>تتفرج عليها طول الترم</span></div>
+          <div><b>تصحيح فوري</b><span>لكل سؤال وكل اختيار</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" id="faq">
+  <div class="wrap">
+    <span class="eyebrow rv">أسئلة شائعة</span>
+    <h2 class="rv" style="--i:1">أسئلة بتتكرر</h2>
+    <div class="feats" style="margin-top:22px">
+      <div class="feat rv" style="--i:2"><span class="n">؟</span><div><b>الاشتراك بيفضل شغّال قد إيه؟</b><p>حسب الباقة: شهر، ٣ شهور، أو الترم كامل. وبتقدر تدخل في أي وقت خلال المدة.</p></div></div>
+      <div class="feat rv" style="--i:3"><span class="n">؟</span><div><b>أقدر أحل الامتحان أكتر من مرة؟</b><p>أيوه، ودرجاتك كلها بتتحفظ وبتشوفها بالترتيب.</p></div></div>
+      <div class="feat rv" style="--i:4"><span class="n">؟</span><div><b>المنصة شغالة على الموبايل؟</b><p>أيوه، من المتصفح على طول من غير تطبيق.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta-band rv">
+    <div>
+      <h2>ابدأ من النهارده</h2>
+      <p>اعمل حساب، اختار باقتك، وابدأ أول حصة في نفس اليوم.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-fill btn-lg" href="dashboard.html">اعمل حساب جديد</a>
+      <a class="btn btn-line btn-lg" href="dashboard.html">تسجيل الدخول</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col" style="max-width:280px">
+        <div class="logo" style="margin-bottom:10px"><span class="m">د</span><span><b>درسك</b><span>أ. محمود عبد الرحمن</span></span></div>
+        <span>منصة الدروس — شرح منهج الفيزياء للصف الثالث الثانوي.</span>
+      </div>
+      <div class="f-col"><b>المنصة</b><a href="#courses">الكورسات</a><a href="#features">ليه درسك</a><a href="#faq">أسئلة شائعة</a></div>
+      <div class="f-col"><b>تواصل</b><a href="mailto:physics.academy.eg@gmail.com">physics.academy.eg@gmail.com</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 درسك. كل الحقوق محفوظة.</span>
+      <span>Website by VOX Code</span>
+    </div>
+  </div>
+</footer>
 
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // staggered reveal
-  if(!('IntersectionObserver' in window)){
-    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
-    document.getElementById('ring').classList.add('in');
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-
-  // progress ring
-  var ring = document.getElementById('ring');
-  if(ring){
-    var ro = new IntersectionObserver(function(en){
-      en.forEach(function(e){ if(e.isIntersecting){ ring.classList.add('in'); ro.unobserve(ring); } });
-    }, {threshold:.4});
-    ro.observe(ring);
-  }
-
-  // count up
-  document.querySelectorAll('[data-count]').forEach(function(el){
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    var suffix = el.querySelector('small') ? el.querySelector('small').outerHTML : '';
-    if(reduce){ el.innerHTML = target + suffix; return; }
-    var co = new IntersectionObserver(function(en){
-      en.forEach(function(e){
-        if(!e.isIntersecting) return;
-        co.unobserve(el);
-        var t0 = null, dur = 1200;
-        function step(t){
-          if(!t0) t0 = t;
-          var p = Math.min((t - t0) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.innerHTML = Math.round(target * eased) + suffix;
-          if(p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      });
-    }, {threshold:.5});
-    co.observe(el);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return;}
+  var io = new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('stuck',scrollY>8)},{passive:true});
+  document.querySelectorAll('.fbtn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on')});b.classList.add('on')})});
+  document.querySelectorAll('.feat').forEach(function(c){
+    if(reduce||!matchMedia('(hover:hover)').matches)return;
+    c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*3).toFixed(2)+'deg) rotateX('+(-y*3).toFixed(2)+'deg) translateY(-4px)'});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
   });
-
-  // subtle pointer tilt on hero tile
-  if(!reduce && window.matchMedia('(hover:hover)').matches){
-    document.querySelectorAll('.tile--hero').forEach(function(card){
-      card.addEventListener('pointermove', function(ev){
-        var r = card.getBoundingClientRect();
-        var x = (ev.clientX - r.left) / r.width - .5;
-        var y = (ev.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(700px) rotateY(' + (x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg) translateY(-2px)';
-      });
-      card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
-    });
-  }
 })();
 </script>
 </body>
